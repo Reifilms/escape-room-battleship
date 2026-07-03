@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>חדר בריחה פיזיקלי - ספינת המלחמה תחת התקפה</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="topbar">
+  <div class="warning-stripe"></div>
+  <div id="topbar-content">
+    <div id="ship-status">מצב ספינה: <span id="status-text">בכוננות</span></div>
+    <div id="progress-track"></div>
+  </div>
+</div>
+
+<div id="app">
+
+  <!-- Slide 0: Cover -->
+  <section class="slide active" data-slide="0">
+    <div class="panel">
+      <div class="rivet-bl"></div><div class="rivet-br"></div>
+      <h1 class="title-main">חדר בריחה פיזיקלי</h1>
+      <div class="subtitle">ספינת המלחמה תחת התקפה</div>
+      <div class="credits">
+        מגישות:<br>
+        אווה קרייז, אינסה סשקו, גוני רייכנבאום, נינה בגליי
+      </div>
+      <div class="check-row">
+        <button class="btn btn-primary" onclick="goTo(1)">התחל משימה ⚓</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 1: Story / Plot -->
+  <section class="slide" data-slide="1">
+    <div class="panel">
+      <div class="rivet-bl"></div><div class="rivet-br"></div>
+      <h2 class="q-title">עלילת חדר הבריחה</h2>
+      <div class="narrative">
+        במלחמת העולם השנייה, ספינת טילים אמריקאית יוצאת לשייט באוקיינוס הפסיפי — ואתם חברי הצוות האחראים על תפעול הספינה.
+        <br><br>
+        במהלך השייט אתם נתקלים בספינת מלחמה יפנית. הספינה משגרת עליכם טיל, ועליכם ליירט אותו.
+        <br><br>
+        היירוט מצליח — אך כתוצאה מההדף, כל המערכות שלכם משתבשות. עליכם להחזיר לפעולה כמה שיותר מהר את אמצעי הניווט, החשמל והתקשורת, כדי להעביר בקשת עזרה למפקדת המודיעין האמריקאית בוושינגטון, ולהגיע בזריזות לבסיס הימי הקרוב ביותר.
+      </div>
+      <div class="check-row">
+        <button class="btn btn-primary" onclick="goTo(2)">לתפקידכם, חברי הצוות! ⚙️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Q1 -->
+  <section class="slide" data-slide="2">
+    <div class="panel">
+      <div class="rivet-bl"></div><div class="rivet-br"></div>
+      <h2 class="q-title">שאלה 1 — הפעלת מערכת היירוט</h2>
+      <div class="narrative">
+        זוהה שיגור אל הספינה שלכם. עליכם להפעיל את מערכת היירוט כדי למנוע פגיעה.
+        כדי לעשות זאת, עליכם תחילה להקיש את הקוד להפעלת המערכת.
+      </div>
+      <div class="puzzle">
+        <p>לפניכם מספר היגדים:</p>
+        <ol style="line-height:2;">
+          <li>כאשר מגדילים את שטח החתך של הנגד, הזרם במעגל גדל.</li>
+          <li>בתוך כדור מוליך הפוטנציאל החשמלי אינו קבוע.</li>
+          <li>בתוך כדור מוליך השדה החשמלי שווה לאפס.</li>
+          <li>במעגל טורי הזרם קבוע.</li>
+          <li>הכוח החשמלי על מטען נקודתי הוא תמיד בכיוון השדה החשמלי.</li>
+        </ol>
+        <p>הקוד להפעלת מערכת היירוט הוא מספרי ההיגדים הנכונים, לפי הסדר:</p>
+        <div class="code-group" style="direction:ltr;">
+          <input type="text" maxlength="1" class="digit-box" id="q1-d1">
+          <input type="text" maxlength="1" class="digit-box" id="q1-d2">
+          <input type="text" maxlength="1" class="digit-box" id="q1-d3">
+        </div>
+      </div>
+      <div class="check-row"><button class="btn" onclick="checkQ1()">בדוק קוד</button></div>
+      <div class="feedback" id="q1-fb"></div>
+    </div>
+    <div class="check-row" style="margin-top:14px;">
+      <button class="btn btn-primary next-btn" onclick="goTo(3)" disabled>המשך ➜</button>
+    </div>
+  </section>
+
+  <!-- Q2 -->
+  <section class="slide" data-slide="3">
+    <div class="panel">
+      <div class="rivet-bl"></div><div class="rivet-br"></div>
+      <h2 class="q-title">שאלה 2 — שיגור הטיל המיירט</h2>
+      <div class="narrative">כעת עליכם ללחוץ על הכפתור שישגר את הטיל.</div>
+      <div class="diagram"><img src="assets/q_p03.jpg" alt="מעגל שיגור הטיל"></div>
+      <div class="puzzle">
+        <p>נתון מעגל חשמלי. הזרם שעובר דרך מקור המתח הוא I = 1/3 (A). מצאו את ההתנגדויות של כל אחד מהנגדים (בסימון r=2Ω):</p>
+        <div class="puzzle-row"><span class="puzzle-label">R1 =</span><input type="text" class="wide num-sm" id="q2-r1"><span class="unit-label">Ω</span></div>
+        <div class="puzzle-row"><span class="puzzle-label">R2 =</span><input type="text" class="wide num-sm" id="q2-r2"><span class="unit-label">Ω</span></div>
+        <div class="puzzle-row"><span class="puzzle-label">R3 =</span><input type="text" class="wide num-sm" id="q2-r3"><span class="unit-label">Ω</span></div>
+        <div class="puzzle-row"><span class="puzzle-label">R4 =</span><input type="text" class="wide num-sm" id="q2-r4"><span class="unit-label">Ω</span></div>
+        <div class="puzzle-row"><span class="puzzle-label">R5 =</span><input type="text" class="wide num-sm" id="q2-r5"><span class="unit-label">Ω</span></div>
+        <div class="puzzle-row"><span class="puzzle-label">R6 =</span><input type="text" class="wide num-sm" id="q2-r6"><span class="unit-label">Ω</span></div>
+      </div>
+      <div class="check-row"><button class="btn" onclick="checkQ2Resistors()">בדוק התנגדויות</button></div>
+      <div class="feedback" id="q2-fb"></div>
+
+      <div id="q2-words-wrap" class="hidden">
+        <hr class="divider">
+        <p>המירו כל התנגדות לאות המתאימה לפי מיקומה באלף-בית (1=א, 2=ב, ... 22=ת), וגלו את המילה שנוצרת מתחת לכל כפתור:</p>
+        <div class="puzzle-row"><span class="puzzle-label">המילה מתחת לכפתור 1 (R1,R2,R4):</span><input type="text" class="wide" id="q2-word1"></div>
+        <div class="puzzle-row"><span class="puzzle-label">המילה מתחת לכפתור 2 (R5,R6,R3):</span><input type="text" class="wide" id="q2-word2"></div>
+        <div class="check-row"><button class="btn" onclick="checkQ2Words()">בדוק מילים</button></div>
+        <div class="feedback" id="q2-words-fb"></div>
+      </div>
+
+      <div id="q2-buttons-wrap" class="hidden">
+        <hr class="divider">
+        <p style="text-align:center;">כעת לחצו על הכפתור הנכון לשיגור הטיל:</p>
+        <div class="check-row" style="gap:24px;">
+          <button class="btn btn-choice" id="q2-btn2" onclick="chooseQ2Button(2)">כפתור 2</button>
+          <button class="btn btn-choice" id="q2-btn1" onclick="chooseQ2Button(1)">כפתור 1</button>
+        </div>
+      </div>
+    </div>
+    <div class="check-row" style="margin-top:14px;">
+      <button class="btn btn-primary next-btn" onclick="goTo(4)" disabled>המשך ➜</button>
+    </div>
+  </section>
+
+  <!-- Q3 -->
+  <section class="slide" data-slide="4">
+    <div class="panel">
+      <div class="rivet-bl"></div><div class="rivet-br"></div>
+      <h2 class="q-title">שאלה 3 — הנעת הגנרטור</h2>
+      <div class="narrative">
+        לפתע נשמע רעש חזק, הכל סביבכם רועד, נופל, מטלטל מצד לצד — ואז כל החשמל נופל, ואתם לא רואים כלום.
+        <br><br>
+        הספינה צלחה את יירוט הטיל, אך ההדף גרם לפגיעה קשה, וכל מערכות הספינה נפגעו. עליכם לעזור להחזיר את הספינה לפעולה ולהינצל מהמתקפה היפנית.
+        <br><br>
+        עליכם להניע את הגנרטור של הספינה כדי שתוכלו להחזיר אותה לפעולה.
+      </div>
+      <div class="diagram"><img src="assets/q_p04.jpg" alt="מעגל הגנרטור"></div>
+      <div class="puzzle">
+        <p>כדי להניע את הגנרטור עליכם למצוא את ההתנגדות של הנגד במעגל החשמלי. נתון כי מקור המתח של המעגל מספק במשך שעה אנרגיה של 115,200 ג'אול. ε = 16V, r = 1Ω.</p>
+        <div class="puzzle-row"><span class="puzzle-label">R =</span><input type="text" class="wide num-sm" id="q3-r"><span class="unit-label">Ω</span></div>
+      </div>
+      <div class="check-row"><button class="btn" onclick="checkQ3()">בדוק</button></div>
+      <div class="feedback" id="q3-fb"></div>
+    </div>
+    <div class="check-row" style="margin-top:14px;">
+      <button class="btn btn-primary next-btn" onclick="goTo(5)" disabled>המשך ➜</button>
+    </div>
+  </section>
+
+  <!-- Q4 -->
+  <section class="slide" data-slide="5">
+    <div class="panel">
+      <div class="rivet-bl"></div><div class="rivet-br"></div>
+      <h2 class="q-title">שאלה 4 — תיקון לוח החשמל</h2>
+      <div class="narrative">
+        כתוצאה מההדף, לוח החשמל המרכזי האחראי לכל המערכות השונות בספינה נפגע.
+        אחד הכבלים נהרס, וצריך לחבר מחדש כבל בעל אותה התנגדות כדי לאפס את המערכת.
+      </div>
+      <div class="diagram"><img src="assets/q_p05.jpg" alt="נתוני הכבלים"></div>
+      <div class="puzzle">
+        <p>על השולחן מונחים שלושה כבלים: כבל א' – 10 ס"מ, כבל ב' – 25 ס"מ, כבל ג' – 45 ס"מ. שטח החתך זהה ושווה ל-0.5 מ"מ². סגוליות הנחושת ρ=1.72×10⁻⁸ Ω·m. ההתנגדות הדרושה: 8.6×10⁻⁶. מצאו את הכבל הנכון:</p>
+        <div class="check-row" style="gap:16px;">
+          <button class="btn btn-choice" id="q4-c" onclick="chooseQ4('ג')">כבל ג'</button>
+          <button class="btn btn-choice" id="q4-b" onclick="chooseQ4('ב')">כבל ב'</button>
+          <button class="btn btn-choice" id="q4-a" onclick="chooseQ4('א')">כבל א'</button>
+        </div>
+      </div>
+      <div class="feedback" id="q4-fb"></div>
+    </div>
+    <div class="check-row" style="margin-top:14px;">
+      <button class="btn btn-primary next-btn" onclick="goTo(6)" disabled>המשך ➜</button>
+    </div>
+  </section>
+
+  <!-- Q5 -->
+  <section class="slide" data-slide="6">
+    <div class="panel">
+      <div class="rivet-bl"></div><div class="rivet-br"></div>
+      <h2 class="q-title">שאלה 5 — הפעלת מערכת התאורה</h2>
+      <div class="narrative">
+        לאחר תיקון לוח החשמל והפעלת המתח הראשי, האור עדיין לא נדלק. צריך להפעיל את תאורת החירום.
+        בדיקת התקינות מחולקת לשני שלבים.
+      </div>
+      <div class="diagram"><img src="assets/q_p06.jpg" alt="מעגל התאורה"></div>
+      <div class="puzzle">
+        <p><b>שלב א:</b> מחוברת רק מנורה M (רשום עליה: 3W, 6V).</p>
+        <div class="puzzle-row"><span class="puzzle-label">עוצמת הזרם ב-M =</span><input type="text" class="wide num-sm" id="q5-im"><span class="unit-label">A</span></div>
+        <div class="puzzle-row"><span class="puzzle-label">התנגדות M =</span><input type="text" class="wide num-sm" id="q5-rm"><span class="unit-label">Ω</span></div>
+        <p><b>שלב ב:</b> מחברים גם נורה N. מקור מתח ε=18V (התנגדות פנימית זניחה), הזרם שווה לזה שנמצא בשלב א'.</p>
+        <div class="puzzle-row"><span class="puzzle-label">מתח על N =</span><input type="text" class="wide num-sm" id="q5-vn"><span class="unit-label">V</span></div>
+        <div class="puzzle-row"><span class="puzzle-label">הספק על N =</span><input type="text" class="wide num-sm" id="q5-pn"><span class="unit-label">W</span></div>
+      </div>
+      <div class="check-row"><button class="btn" onclick="checkQ5Steps()">בדוק שלבים</button></div>
+      <div class="feedback" id="q5-fb"></div>
+
+      <div id="q5-code-wrap" class="hidden">
+        <hr class="divider">
+        <p>לסיום, הקישו קוד בעל 4 ספרות — ספרת האחדות של כל אחת מהתשובות שמצאתם, ברצף:</p>
+        <div class="code-group" style="direction:ltr;">
+          <input type="text" maxlength="1" class="digit-box" id="q5-d1">
+          <input type="text" maxlength="1" class="digit-box" id="q5-d2">
+          <input type="text" maxlength="1" class="digit-box" id="q5-d3">
+          <input type="text" maxlength="1" class="digit-box" id="q5-d4">
+        </div>
+        <div class="check-row"><button class="btn" onclick="checkQ5Code()">בדוק קוד</button></div>
+        <div class="feedback" id="q5-code-fb"></div>
+      </div>
+    </div>
+    <div class="check-row" style="margin-top:14px;">
+      <button class="btn btn-primary next-btn" onclick="goTo(7)" disabled>המשך ➜</button>
+    </div>
+  </section>
+
+  <!-- Q6 -->
+  <section class="slide" data-slide="7">
+    <div class="panel">
+      <div class="rivet-bl"></div><div class="rivet-br"></div>
+      <h2 class="q-title">שאלה 6 — דלת חשמלית</h2>
+      <div class="narrative">
+        כעת אתם צריכים להגיע לחדר הבקרה, אך בשביל להגיע לחדר יש לפתוח את הדלת החשמלית הדורשת סיסמה בעלת 3 ספרות.
+        <br>הסיסמה מורכבת מספרת האחדות של כל אחת משלושת התשובות, ברצף. (יש להזניח את כוח הכבידה)
+      </div>
+      <div class="diagram"><img src="assets/q_p07.jpg" alt="לוחות טעונים"></div>
+      <div class="puzzle">
+        <div class="puzzle-row">
+          <span class="puzzle-label">1) עוצמת השדה החשמלי בין הלוחות =</span>
+          <input type="text" class="wide num-sm" id="q6-e"><span class="unit-label">N/C</span>
+          <select id="q6-edir">
+            <option value="">כיוון...</option>
+            <option value="up">כלפי מעלה (מהלוח החיובי לשלילי)</option>
+            <option value="down">כלפי מטה (מהלוח השלילי לחיובי)</option>
+          </select>
+        </div>
+        <div class="puzzle-row">
+          <span class="puzzle-label">2) תאוצת האלקטרון =</span>
+          <input type="text" class="wide num-sm" id="q6-a"><span class="unit-label">× 10¹³ m/s²</span>
+          <select id="q6-adir">
+            <option value="">כיוון...</option>
+            <option value="up">כלפי מעלה</option>
+            <option value="down">כלפי מטה (אל הלוח החיובי)</option>
+          </select>
+        </div>
+        <div class="puzzle-row">
+          <span class="puzzle-label">3) זמן ההגעה ללוח החיובי =</span>
+          <input type="text" class="wide num-sm" id="q6-t"><span class="unit-label">× 10⁻⁸ sec</span>
+        </div>
+      </div>
+      <div class="check-row"><button class="btn" onclick="checkQ6Steps()">בדוק חישובים</button></div>
+      <div class="feedback" id="q6-fb"></div>
+
+      <div id="q6-code-wrap" class="hidden">
+        <hr class="divider">
+        <p>הקוד (ספרת האחדות של כל תשובה, ברצף):</p>
+        <div class="code-group" style="direction:ltr;">
+          <input type="text" maxlength="1" class="digit-box" id="q6-d1">
+          <input type="text" maxlength="1" class="digit-box" id="q6-d2">
+          <input type="text" maxlength="1" class="digit-box" id="q6-d3">
+        </div>
+        <div class="check-row"><button class="btn" onclick="checkQ6Code()">פתח דלת</button></div>
+        <div class="feedback" id="q6-code-fb"></div>
+      </div>
+    </div>
+    <div class="check-row" style="margin-top:14px;">
+      <button class="btn btn-primary next-btn" onclick="goTo(8)" disabled>המשך ➜</button>
+    </div>
+  </section>
+
+  <!-- Q7 -->
+  <section class="slide" data-slide="8">
+    <div class="panel">
+      <div class="rivet-bl"></div><div class="rivet-br"></div>
+      <h2 class="q-title">שאלה 7 — הפעלת המתג למערכת התקשורת</h2>
+      <div class="narrative">
+        כעת עליכם להפעיל את המתג למערכת התקשורת, על מנת שתוכלו להעביר בקשת עזרה למפקדת המודיעין האמריקאית בוושינגטון.
+      </div>
+      <div class="diagram"><img src="assets/q_p08.jpg" alt="מעגל התקשורת"></div>
+      <div class="puzzle">
+        <p>נתון מעגל חשמלי בו שלושה מקורות מתח שווים. לאיזה מתח עליכם לכוון את מקורות המתח כך שהאמפרמטר יראה זרם של 2A?</p>
+        <div class="puzzle-row"><span class="puzzle-label">ε =</span><input type="text" class="wide num-sm" id="q7-e"><span class="unit-label">V</span></div>
+      </div>
+      <div class="check-row"><button class="btn" onclick="checkQ7()">בדוק</button></div>
+      <div class="feedback" id="q7-fb"></div>
+    </div>
+    <div class="check-row" style="margin-top:14px;">
+      <button class="btn btn-primary next-btn" onclick="goTo(9)" disabled>המשך ➜</button>
+    </div>
+  </section>
+
+  <!-- Q8 -->
+  <section class="slide" data-slide="9">
+    <div class="panel">
+      <div class="rivet-bl"></div><div class="rivet-br"></div>
+      <h2 class="q-title">שאלה 8 — לשלוח הודעה</h2>
+      <div class="narrative">
+        עליכם למצוא בעזרת התשחץ הבא מה תהיה ההודעה שתשלחו למפקדת המודיעין האמריקאית בוושינגטון (כל המילים אנכיות).
+      </div>
+      <div class="diagram"><img src="assets/q_p09.jpg" alt="תשחץ"></div>
+      <div class="puzzle">
+        <div class="crossword-clue"><span class="num">1.</span><span class="clue-text">צורה מסודרת ומכוונת של אלקטרונים בתוך המוליך</span><input type="text" class="wide" id="q8-w1"></div>
+        <div class="crossword-clue"><span class="num">2.</span><span class="clue-text">מה קורה כאשר סוגרים מעגל ללא התנגדות?</span><input type="text" class="wide" id="q8-w2"></div>
+        <div class="crossword-clue"><span class="num">3.</span><span class="clue-text">קטן עד כדי כך שהכנסתו לתוך השדה לא תגרום לשינוי במקומם של המטענים יוצרי השדה</span><input type="text" class="wide" id="q8-w3"></div>
+        <div class="crossword-clue"><span class="num">4.</span><span class="clue-text">הפרש פוטנציאלים</span><input type="text" class="wide" id="q8-w4"></div>
+        <div class="crossword-clue"><span class="num">5.</span><span class="clue-text">נוסחאות המאפשרות חישובים במעגל עם כמה מקורות מתח</span><input type="text" class="wide" id="q8-w5"></div>
+        <div class="crossword-clue"><span class="num">6.</span><span class="clue-text">מכשיר למדידת הזרם במעגל</span><input type="text" class="wide" id="q8-w6"></div>
+        <div class="crossword-clue"><span class="num">7.</span><span class="clue-text">יחידת מידה (לזרם חשמלי)</span><input type="text" class="wide" id="q8-w7"></div>
+        <div class="crossword-clue"><span class="num">8.</span><span class="clue-text">מכשיר למדידת המתח במעגל</span><input type="text" class="wide" id="q8-w8"></div>
+      </div>
+      <div class="check-row"><button class="btn" onclick="checkQ8Words()">בדוק מילים</button></div>
+      <div class="feedback" id="q8-fb"></div>
+
+      <div id="q8-msg-wrap" class="hidden">
+        <hr class="divider">
+        <p>מה ההודעה שתשלחו?</p>
+        <div class="check-row"><input type="text" class="wide" id="q8-msg" style="width:220px;"></div>
+        <div class="check-row"><button class="btn" onclick="checkQ8Message()">שלח הודעה</button></div>
+        <div class="feedback" id="q8-msg-fb"></div>
+      </div>
+    </div>
+    <div class="check-row" style="margin-top:14px;">
+      <button class="btn btn-primary next-btn" onclick="goTo(10)" disabled>המשך ➜</button>
+    </div>
+  </section>
+
+  <!-- Q9 -->
+  <section class="slide" data-slide="10">
+    <div class="panel">
+      <div class="rivet-bl"></div><div class="rivet-br"></div>
+      <h2 class="q-title">שאלה 9 — פירוש הודעה שחזרה ממפקדת המודיעין</h2>
+      <div class="narrative">
+        קיבלתם הודעה חזרה! עליכם לפענח את ההודעה שקיבלתם. הערך המילולי של המספרים שהינם ערכי עוצמת הזרם בכל אחד מהנגדים, לפי סדר הופעתם (מהקרוב ביותר למקור המתח ועד לרחוק ביותר). המילה הראשונה מייצגת את תוצאות מעגל 1, והמילה השנייה את תוצאות מעגל 2.
+      </div>
+      <div class="diagram"><img src="assets/q_p10.jpg" alt="שני מעגלים ולוח אותיות"></div>
+      <div class="puzzle">
+        <p><b>מעגל 1</b> (U=12V) — זרמים בנגדים R1..R5:</p>
+        <div class="puzzle-row">
+          <input type="text" class="num-sm" id="q9-1-1"><span class="unit-label">A</span>
+          <input type="text" class="num-sm" id="q9-1-2"><span class="unit-label">A</span>
+          <input type="text" class="num-sm" id="q9-1-3"><span class="unit-label">A</span>
+          <input type="text" class="num-sm" id="q9-1-4"><span class="unit-label">A</span>
+          <input type="text" class="num-sm" id="q9-1-5"><span class="unit-label">A</span>
+        </div>
+        <p><b>מעגל 2</b> (U=39V) — זרמים בנגדים R1..R5:</p>
+        <div class="puzzle-row">
+          <input type="text" class="num-sm" id="q9-2-1"><span class="unit-label">A</span>
+          <input type="text" class="num-sm" id="q9-2-2"><span class="unit-label">A</span>
+          <input type="text" class="num-sm" id="q9-2-3"><span class="unit-label">A</span>
+          <input type="text" class="num-sm" id="q9-2-4"><span class="unit-label">A</span>
+          <input type="text" class="num-sm" id="q9-2-5"><span class="unit-label">A</span>
+        </div>
+      </div>
+      <div class="check-row"><button class="btn" onclick="checkQ9Currents()">בדוק זרמים</button></div>
+      <div class="feedback" id="q9-fb"></div>
+
+      <div id="q9-msg-wrap" class="hidden">
+        <hr class="divider">
+        <p>המירו כל ערך לאות המתאימה בטבלה, ורשמו את ההודעה (שתי מילים):</p>
+        <div class="check-row"><input type="text" class="wide" id="q9-msg" style="width:220px;"></div>
+        <div class="check-row"><button class="btn" onclick="checkQ9Message()">בדוק הודעה</button></div>
+        <div class="feedback" id="q9-msg-fb"></div>
+      </div>
+    </div>
+    <div class="check-row" style="margin-top:14px;">
+      <button class="btn btn-primary next-btn" onclick="goTo(11)" disabled>המשך ➜</button>
+    </div>
+  </section>
+
+  <!-- Q10 -->
+  <section class="slide" data-slide="11">
+    <div class="panel">
+      <div class="rivet-bl"></div><div class="rivet-br"></div>
+      <h2 class="q-title">שאלה 10 — הפעלת המתג למערכת הניווט</h2>
+      <div class="narrative">
+        מפקדת המודיעין ביקשה את המיקום שלכם. לשם כך עליכם להפעיל את המתג למערכת הניווט.
+        מולכם 9 מתגים ממוספרים 1-9 משמאל לימין. רק אחד מהם מפעיל את מערכת הניווט.
+      </div>
+      <div class="diagram"><img src="assets/q_p11.jpg" alt="כדור מוליך טעון עם נקודות A ו-B"></div>
+      <div class="puzzle">
+        <p>נתון כדור מוליך טעון: R1=0.08m, q=2·10⁻⁶C, R<sub>A</sub>=0.06m (בתוך הכדור), R<sub>B</sub>=0.12m (מחוץ לכדור).</p>
+        <ul style="line-height:2;">
+          <li>אם השדה החשמלי בנק' A גדול מהשדה בנק' B — מספר המתג אי-זוגי.</li>
+          <li>אם בגודל הפוטנציאל בנק' A ספרת האחדות זוגית — המתג נמצא באחד מקצוות המספרים הנותרים.</li>
+          <li>אם בגודל השדה החשמלי בנק' B ספרת האחדות קטנה מ-5 — המתג הנכון הוא השמאלי ביותר.</li>
+        </ul>
+        <p>לחצו על המתג הנכון:</p>
+        <div class="switch-grid" id="q10-grid"></div>
+      </div>
+      <div class="feedback" id="q10-fb"></div>
+    </div>
+    <div class="check-row" style="margin-top:14px;">
+      <button class="btn btn-primary next-btn" onclick="goTo(12)" disabled>המשך ➜</button>
+    </div>
+  </section>
+
+  <!-- Q11 -->
+  <section class="slide" data-slide="12">
+    <div class="panel">
+      <div class="rivet-bl"></div><div class="rivet-br"></div>
+      <h2 class="q-title">שאלה 11 — מציאת מיקום הספינה</h2>
+      <div class="narrative">
+        כעת בעזרת מערכת הניווט עליכם למצוא את הקואורדינטות בהן הספינה ממוקמת, ולשלוח אותן למפקדת המודיעין.
+        לפניכם שני מעגלים א' וב', חשבו את המתבקש בכל מעגל והשלימו את הקואורדינטות.
+      </div>
+      <div class="diagram"><img src="assets/q_p12.jpg" alt="שני מעגלי חישוב קואורדינטות"></div>
+      <div class="puzzle">
+        <p><b>מעגל א':</b> מצאו את שלושת הזרמים במעגל, בחרו את השניים בעלי הערך הגבוה יותר, והציבו אותם בקואורדינטה הראשונה (ערכים עולים משמאל לימין).</p>
+        <p><b>מעגל ב':</b> מצאו את שני הזרמים וההתנגדות החסרה. הציבו בקואורדינטה השנייה את הזרמים (עולים משמאל לימין) ואת ההתנגדות בקצה הימני.</p>
+        <div class="code-group" style="direction:ltr; justify-content:center;">
+          <span class="fixed-digit">3</span><span class="fixed-digit">5</span><span class="dot-sep">.</span>
+          <input type="text" maxlength="1" class="digit-box" id="q11-lat1">
+          <input type="text" maxlength="1" class="digit-box" id="q11-lat2">
+          <span class="fixed-digit">9</span>
+          <input type="text" maxlength="1" class="digit-box" id="q11-lat4">
+          <input type="text" maxlength="1" class="digit-box" id="q11-lat5">
+          <span class="fixed-digit">6</span>
+        </div>
+        <div class="code-group" style="direction:ltr; justify-content:center;">
+          <span class="dash-sep">-</span><span class="fixed-digit">1</span>
+          <input type="text" maxlength="1" class="digit-box" id="q11-lon2">
+          <input type="text" maxlength="1" class="digit-box" id="q11-lon3">
+          <span class="dot-sep">.</span><span class="fixed-digit">2</span>
+          <input type="text" maxlength="1" class="digit-box" id="q11-lon5">
+          <input type="text" maxlength="1" class="digit-box" id="q11-lon6">
+          <span class="fixed-digit">3</span>
+          <input type="text" maxlength="1" class="digit-box" id="q11-lon8">
+          <span class="fixed-digit">6</span>
+        </div>
+      </div>
+      <div class="check-row"><button class="btn" onclick="checkQ11()">שלח קואורדינטות</button></div>
+      <div class="feedback" id="q11-fb"></div>
+    </div>
+    <div class="check-row" style="margin-top:14px;">
+      <button class="btn btn-primary next-btn" onclick="goTo(13)" disabled>המשך ➜</button>
+    </div>
+  </section>
+
+  <!-- Q12 -->
+  <section class="slide" data-slide="13">
+    <div class="panel">
+      <div class="rivet-bl"></div><div class="rivet-br"></div>
+      <h2 class="q-title">שאלה 12 — פיענוח הבסיס המוצפן</h2>
+      <div class="narrative success">תשובה: הקואורדינטות שנשלחו — 35.589606, -159.276336</div>
+      <div class="narrative">
+        מפקדת המודיעין קיבלה את הקואורדינטות ששלחתם, וכעת מעבירה לכם את הבסיס הקרוב בו תוכלו לעגון לתיקונים וצבירת כוחות. שם הבסיס מוצפן.
+        לפניכם שמונה איורים המתארים קווי שדה חשמלי שנוצרו על ידי זוג מטענים נקודתיים. עליכם לבחור את ארבעת האיורים הנכונים, למצוא את הנקודות המתבקשות, ולשבץ את האותיות לפי הצבע כדי לפענח את שם הבסיס.
+      </div>
+      <div class="diagram"><img src="assets/q_p13.jpg" alt="שמונה איורי קווי שדה"></div>
+      <div class="puzzle">
+        <p>מהו שם הבסיס?</p>
+        <div class="check-row"><input type="text" class="wide" id="q12-base" style="width:220px;"></div>
+      </div>
+      <div class="check-row"><button class="btn" onclick="checkQ12()">בדוק</button></div>
+      <div class="feedback" id="q12-fb"></div>
+    </div>
+    <div class="check-row" style="margin-top:14px;">
+      <button class="btn btn-primary next-btn" onclick="goTo(14)" disabled>המשך ➜</button>
+    </div>
+  </section>
+
+  <!-- Q13 -->
+  <section class="slide" data-slide="14">
+    <div class="panel">
+      <div class="rivet-bl"></div><div class="rivet-br"></div>
+      <h2 class="q-title">שאלה 13 — יצירת מסלול שייט אל עבר היעד</h2>
+      <div class="narrative success">תשובה: הבסיס המוצפן הוא — פרל הארבור</div>
+      <div class="narrative">כעת כשאתם יודעים היכן תוכלו לעגון, עליכם למצוא מהו מסלול השיט לשם.</div>
+      <div class="diagram"><img src="assets/q_p14.jpg" alt="מפת קטבים מגנטיים וגיאוגרפיים"></div>
+      <div class="puzzle">
+        <p><b>א.</b> השלימו את התרשים עם הכיוונים דרום וצפון:</p>
+        <div class="compass-block">
+          <div class="puzzle-row">
+            <span class="puzzle-label">הקוטב הגיאוגרפי (עליון) הוא:</span>
+            <select id="q13-geo1"><option value="">בחר</option><option value="צפון">צפון</option><option value="דרום">דרום</option></select>
+          </div>
+          <div class="puzzle-row">
+            <span class="puzzle-label">הקוטב המגנטי (עליון) הוא:</span>
+            <select id="q13-mag1"><option value="">בחר</option><option value="צפוני">צפוני</option><option value="דרומי">דרומי</option></select>
+          </div>
+        </div>
+        <div class="compass-block">
+          <div class="puzzle-row">
+            <span class="puzzle-label">הקוטב הגיאוגרפי (תחתון) הוא:</span>
+            <select id="q13-geo2"><option value="">בחר</option><option value="צפון">צפון</option><option value="דרום">דרום</option></select>
+          </div>
+          <div class="puzzle-row">
+            <span class="puzzle-label">הקוטב המגנטי (תחתון) הוא:</span>
+            <select id="q13-mag2"><option value="">בחר</option><option value="צפוני">צפוני</option><option value="דרומי">דרומי</option></select>
+          </div>
+        </div>
+        <p><b>ב.</b> מהו כיוון הקוטב המגנטי לפיו הספינה צריכה לשוט כדי להגיע לפרל הארבור?</p>
+        <div class="puzzle-row">
+          <span class="puzzle-label">הקוטב המגנטי:</span>
+          <select id="q13-b"><option value="">בחר</option><option value="צפוני">צפוני</option><option value="דרומי">דרומי</option></select>
+        </div>
+      </div>
+      <div class="check-row"><button class="btn" onclick="checkQ13()">בדוק מסלול</button></div>
+      <div class="feedback" id="q13-fb"></div>
+    </div>
+    <div class="check-row" style="margin-top:14px;">
+      <button class="btn btn-primary next-btn" onclick="goTo(15)" disabled>המשך ➜</button>
+    </div>
+  </section>
+
+  <!-- Q14 -->
+  <section class="slide" data-slide="15">
+    <div class="panel">
+      <div class="rivet-bl"></div><div class="rivet-br"></div>
+      <h2 class="q-title">שאלה 14 — להפעיל את הפרופלור</h2>
+      <div class="narrative">
+        כדי לשוט לבסיס הימי הקרוב ביותר, עליכם להפעיל את פרופלור הספינה. בעת ההתקפה נפגע הכבל שהעביר זרם מהפאנלים הסולריים לממיר המתח, וכעת הממיר משמש כמוליך אידיאלי לסוללה.
+        עליכם לכוון ידנית את כמות המתח שהסוללה צריכה לספק, כך שלא יקרה קצר, ושיהיה מספיק זרם כדי שהפרופלור יעבוד.
+      </div>
+      <div class="diagram"><img src="assets/q_p15.jpg" alt="תרשים הפרופלור והסוללה"></div>
+      <div class="puzzle">
+        <p>נתון: הספק הפרופלור = 10,000 W, התנגדות הפרופלור = 100 Ω, טווח הסוללה: 800–15000 V.</p>
+        <div class="puzzle-row"><span class="puzzle-label">מתח הסוללה הנדרש =</span><input type="text" class="wide num-sm" id="q14-v"><span class="unit-label">V</span></div>
+      </div>
+      <div class="check-row"><button class="btn" onclick="checkQ14()">הפעל פרופלור</button></div>
+      <div class="feedback" id="q14-fb"></div>
+    </div>
+    <div class="check-row" style="margin-top:14px;">
+      <button class="btn btn-primary next-btn" onclick="goTo(16)" disabled>המשך ➜</button>
+    </div>
+  </section>
+
+  <!-- Q15 -->
+  <section class="slide" data-slide="16">
+    <div class="panel">
+      <div class="rivet-bl"></div><div class="rivet-br"></div>
+      <h2 class="q-title">שאלה 15 — להפעיל את ההגה</h2>
+      <div class="narrative">
+        עכשיו כשכל המערכות פועלות וחזרו לקדמותן, עליכם לעזור לרב חובל להוציא מנעילה את ההגה שננעל ברגע שנפל החשמל בספינה.
+        עליכם לסובב לכיוון מסוים בכמות פעמים מסוימת. כיוון הזרם במעגל הבתרים יקבע לאיזה כיוון לסובב את ההגה (עם או נגד כיוון השעון). אין התנגדות פנימית למקורות המתח.
+      </div>
+      <div class="diagram"><img src="assets/q_p16.jpg" alt="מעגל 6 מקורות מתח"></div>
+      <div class="diagram"><img src="assets/q_p17.jpg" alt="מעגל הספק מקסימלי"></div>
+      <div class="puzzle">
+        <p>וכמות הפעמים לסובב את ההגה היא תוצאת התרגיל השני: ε=12V, r=2Ω. ההספק שמתפתח על הנגד המשתנה: P = Iε − I²r. עבור איזה זרם ההספק יהיה מקסימלי?</p>
+        <div class="puzzle-row">
+          <span class="puzzle-label">כיוון סיבוב ההגה:</span>
+          <select id="q15-dir"><option value="">בחר</option><option value="cw">עם כיוון השעון</option><option value="ccw">נגד כיוון השעון</option></select>
+        </div>
+        <div class="puzzle-row">
+          <span class="puzzle-label">מספר הפעמים לסובב =</span>
+          <input type="text" class="wide num-sm" id="q15-n"><span class="unit-label">פעמים</span>
+        </div>
+      </div>
+      <div class="check-row"><button class="btn" onclick="checkQ15()">סובב הגה</button></div>
+      <div class="feedback" id="q15-fb"></div>
+    </div>
+    <div class="check-row" style="margin-top:14px;">
+      <button class="btn btn-primary next-btn" onclick="goTo(17)" disabled>המשך ➜</button>
+    </div>
+  </section>
+
+  <!-- Q16 -->
+  <section class="slide" data-slide="17">
+    <div class="panel">
+      <div class="rivet-bl"></div><div class="rivet-br"></div>
+      <h2 class="q-title">שאלה 16 — הטלת העוגן</h2>
+      <div class="narrative">
+        הגעתם ליעד בשלום! כל מה שנותר כעת הוא לעגון בבטחה. עליכם למצוא את העוגן המתאים מבין שלושת העוגנים.
+        נתון מעגל חשמלי בו שלושה נגדים, כל נגד עשוי מהחומר של העוגן שלידו. ידוע כי העוגן של הספינה שלכם עשוי מברזל. הזרם שמראה האמפרמטר הוא I=1.5A.
+      </div>
+      <div class="diagram"><img src="assets/q_p18.jpg" alt="מעגל שלושת העוגנים"></div>
+      <div class="puzzle">
+        <p>ε=57V. נתון: V1=12V (L1=0.5m, A1=1·10⁻⁹m²), V2=15.9V (L2=0.2m, A2=5·10⁻¹⁰m²), L3=0.4m, A3=2·10⁻⁹m².</p>
+        <div class="puzzle-row"><span class="puzzle-label">ρ1 (עוגן 1) =</span><input type="text" class="wide num-sm" id="q16-rho1"><span class="unit-label">×10⁻⁸ Ω·m</span></div>
+        <div class="puzzle-row"><span class="puzzle-label">ρ2 (עוגן 2) =</span><input type="text" class="wide num-sm" id="q16-rho2"><span class="unit-label">×10⁻⁸ Ω·m</span></div>
+        <div class="puzzle-row"><span class="puzzle-label">ρ3 (עוגן 3) =</span><input type="text" class="wide num-sm" id="q16-rho3"><span class="unit-label">×10⁻⁸ Ω·m</span></div>
+      </div>
+      <div class="check-row"><button class="btn" onclick="checkQ16Resistivity()">בדוק חישובים</button></div>
+      <div class="feedback" id="q16-fb"></div>
+
+      <div id="q16-anchor-wrap" class="hidden">
+        <hr class="divider">
+        <p>בחרו את עוגן הברזל:</p>
+        <div class="check-row" style="gap:16px;">
+          <button class="btn btn-choice" id="q16-a3" onclick="chooseQ16(3)">עוגן 3</button>
+          <button class="btn btn-choice" id="q16-a2" onclick="chooseQ16(2)">עוגן 2</button>
+          <button class="btn btn-choice" id="q16-a1" onclick="chooseQ16(1)">עוגן 1</button>
+        </div>
+        <div class="feedback" id="q16-anchor-fb"></div>
+      </div>
+    </div>
+    <div class="check-row" style="margin-top:14px;">
+      <button class="btn btn-primary next-btn" onclick="goTo(18)" disabled>המשך ➜</button>
+    </div>
+  </section>
+
+  <!-- Epilogue -->
+  <section class="slide" data-slide="18">
+    <div class="panel">
+      <div class="rivet-bl"></div><div class="rivet-br"></div>
+      <h1 class="title-main">משימה הושלמה</h1>
+      <div class="epilogue-text">
+        ⚓ העוגן הוטל בהצלחה. ⚓<br><br>
+        הספינה עגנה בבטחה בפרל הארבור. כל המערכות פעילות, הצוות בטוח, וההודעה למפקדה נשלחה בהצלחה.<br><br>
+        כל הכבוד, חברי הצוות — הצלחתם להציל את הספינה!
+      </div>
+      <div class="credits">סוף</div>
+    </div>
+  </section>
+
+</div>
+
+<div id="navbar">
+  <button class="btn" id="prev-btn" onclick="prevSlide()">◀ הקודם</button>
+  <button class="btn" id="next-btn-global" onclick="tryNext()">הבא ▶</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
